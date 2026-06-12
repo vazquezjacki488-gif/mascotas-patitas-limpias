@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reservas — Patitas Limpias</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--cream:#fdf6ee;--sand:#f2e8d9;--blush:#f5ddd5;--mint:#d4ece5;--sky:#d6eaf3;--lavender:#e5dff5;--brown:#7a5c44;--text:#4a3728;--muted:#9a8070;--white:#ffffff;--radius:18px;--shadow:0 4px 24px rgba(120,90,68,.10);}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);}
+    nav{background:var(--white);padding:0 5%;height:70px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(120,90,68,.08);position:sticky;top:0;z-index:100;}
+    .logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--brown);display:flex;align-items:center;gap:.5rem;text-decoration:none;}
+    .nav-links{display:flex;gap:1.8rem;list-style:none;}
+    .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;transition:color .2s;}
+    .nav-links a:hover{color:var(--brown);}
+    .nav-cta{background:var(--blush);color:var(--brown);border:none;padding:.55rem 1.3rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;font-size:.9rem;text-decoration:none;transition:background .2s;}
+    .nav-cta:hover{background:#ecc8bc;}
+
+    /* PAGE LAYOUT */
+    .page-wrap{display:grid;grid-template-columns:1fr 380px;min-height:calc(100vh - 70px);gap:0;}
+    .form-side{padding:60px 5%;background:var(--cream);}
+    .summary-side{background:var(--white);padding:50px 2.5rem;border-left:1px solid var(--sand);position:sticky;top:70px;height:calc(100vh - 70px);overflow-y:auto;}
+
+    /* STEPS */
+    .steps-bar{display:flex;gap:0;margin-bottom:2.5rem;}
+    .step-pill{flex:1;text-align:center;padding:.5rem;font-size:.8rem;font-weight:700;color:var(--muted);border-bottom:3px solid var(--sand);transition:all .2s;cursor:pointer;}
+    .step-pill.active{color:var(--brown);border-color:var(--brown);}
+    .step-pill.done{color:#6abf9e;border-color:#6abf9e;}
+
+    .breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;}
+    .breadcrumb a{color:var(--brown);text-decoration:none;}
+    .form-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--brown);margin-bottom:.5rem;}
+    .form-sub{color:var(--muted);font-size:.95rem;margin-bottom:2rem;line-height:1.6;}
+
+    /* FORM */
+    .form-group{margin-bottom:1.5rem;}
+    label{display:block;font-weight:700;font-size:.9rem;color:var(--brown);margin-bottom:.5rem;}
+    input,select,textarea{width:100%;padding:.8rem 1rem;border:2px solid var(--sand);border-radius:12px;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--text);background:var(--white);outline:none;transition:border .2s;}
+    input:focus,select:focus,textarea:focus{border-color:var(--brown);}
+    textarea{resize:vertical;min-height:100px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+    /* SERVICE SELECT */
+    .service-options{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.5rem;}
+    .svc-opt{background:var(--white);border:2px solid var(--sand);border-radius:14px;padding:1rem;cursor:pointer;transition:all .2s;text-align:center;}
+    .svc-opt:hover,.svc-opt.selected{border-color:var(--brown);background:var(--sand);}
+    .svc-opt .icon{font-size:1.8rem;margin-bottom:.3rem;}
+    .svc-opt .name{font-weight:700;font-size:.88rem;color:var(--brown);}
+    .svc-opt .price{font-size:.78rem;color:var(--muted);}
+
+    /* TIME SLOTS */
+    .slots{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem;}
+    .slot{background:var(--white);border:2px solid var(--sand);border-radius:50px;padding:.4rem 1rem;font-size:.85rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .2s;}
+    .slot:hover,.slot.selected{background:var(--brown);color:var(--white);border-color:var(--brown);}
+    .slot.unavailable{opacity:.4;cursor:not-allowed;}
+
+    /* PET SIZE */
+    .size-options{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.5rem;}
+    .size-opt{background:var(--white);border:2px solid var(--sand);border-radius:50px;padding:.5rem 1.2rem;font-size:.88rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .2s;}
+    .size-opt:hover,.size-opt.selected{border-color:var(--brown);background:var(--brown);color:var(--white);}
+
+    /* SUBMIT */
+    .btn-primary{background:var(--brown);color:var(--white);padding:.85rem 2.2rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:opacity .2s;width:100%;margin-top:.5rem;}
+    .btn-primary:hover{opacity:.85;}
+
+    /* SUMMARY SIDE */
+    .sum-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown);margin-bottom:1.5rem;}
+    .sum-item{display:flex;justify-content:space-between;align-items:flex-start;padding:.9rem 0;border-bottom:1px solid var(--sand);}
+    .sum-item:last-of-type{border:none;}
+    .sum-label{font-size:.88rem;color:var(--muted);}
+    .sum-val{font-weight:700;font-size:.9rem;color:var(--text);text-align:right;}
+    .sum-total{background:var(--sand);border-radius:14px;padding:1rem 1.2rem;margin-top:1rem;display:flex;justify-content:space-between;align-items:center;}
+    .sum-total span{font-weight:800;font-size:1rem;color:var(--brown);}
+    .sum-total .amount{font-size:1.3rem;}
+    .tip-box{background:var(--blush);border-radius:14px;padding:1rem 1.2rem;margin-top:1.5rem;font-size:.85rem;color:var(--text);line-height:1.55;}
+    .tip-box strong{color:var(--brown);}
+    .login-prompt{background:var(--mint);border-radius:14px;padding:1rem 1.2rem;margin-top:1rem;font-size:.85rem;color:var(--text);line-height:1.55;text-align:center;}
+    .login-prompt a{color:var(--brown);font-weight:700;text-decoration:none;}
+
+    /* SUCCESS */
+    .success-screen{display:none;text-align:center;padding:3rem 1rem;}
+    .success-screen .big-icon{font-size:5rem;margin-bottom:1rem;}
+    .success-screen h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--brown);margin-bottom:.8rem;}
+    .success-screen p{color:var(--muted);line-height:1.7;margin-bottom:2rem;}
+    .btn-outline{background:transparent;color:var(--brown);padding:.8rem 1.8rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.95rem;border:2px solid var(--brown);cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;}
+    .btn-outline:hover{background:var(--brown);color:var(--white);}
+
+    @media(max-width:900px){.page-wrap{grid-template-columns:1fr;}.summary-side{position:relative;height:auto;border-left:none;border-top:1px solid var(--sand);}.nav-links{display:none;}.form-row{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo"><span>🐾</span> Patitas Limpias</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="accesorios.html">Accesorios</a></li>
+    <li><a href="alimentos.html">Alimentos</a></li>
+    <li><a href="adopcion.html">Adopción</a></li>
+  </ul>
+  <a href="login.html" class="nav-cta">Mi cuenta</a>
+</nav>
+
+<div class="page-wrap">
+  <!-- FORM SIDE -->
+  <div class="form-side">
+    <p class="breadcrumb"><a href="index.html">Inicio</a> › Reservar cita</p>
+    <h1 class="form-title">Reserva tu cita 🐾</h1>
+    <p class="form-sub">Completa los datos y nosotros nos encargamos del resto. ¡Tu peludo nos lo agradecerá!</p>
+
+    <div class="steps-bar">
+      <div class="step-pill active" data-step="1">1. Servicio</div>
+      <div class="step-pill" data-step="2">2. Fecha y hora</div>
+      <div class="step-pill" data-step="3">3. Datos</div>
+    </div>
+
+    <!-- FORM -->
+    <div id="reservation-form">
+
+      <!-- STEP 1: SERVICIO -->
+      <div class="form-step" id="step1">
+        <div class="form-group">
+          <label>¿Qué servicio necesitas?</label>
+          <div class="service-options">
+            <div class="svc-opt" data-svc="Baño Básico" data-price="180">
+              <div class="icon">🛁</div>
+              <div class="name">Baño Básico</div>
+              <div class="price">$180</div>
+            </div>
+            <div class="svc-opt" data-svc="Grooming Completo" data-price="320">
+              <div class="icon">✂️</div>
+              <div class="name">Grooming Completo</div>
+              <div class="price">$320</div>
+            </div>
+            <div class="svc-opt" data-svc="Spa Premium" data-price="490">
+              <div class="icon">💆</div>
+              <div class="name">Spa Premium</div>
+              <div class="price">$490</div>
+            </div>
+            <div class="svc-opt" data-svc="Corte de uñas" data-price="80">
+              <div class="icon">💅</div>
+              <div class="name">Corte de uñas</div>
+              <div class="price">$80</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Tamaño de tu mascota</label>
+          <div class="size-options">
+            <div class="size-opt" data-size="Pequeño (1–10 kg)">Pequeño 🐩</div>
+            <div class="size-opt" data-size="Mediano (10–25 kg)">Mediano 🐕</div>
+            <div class="size-opt" data-size="Grande (25+ kg)">Grande 🐾</div>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="nextStep(2)">Continuar →</button>
+      </div>
+
+      <!-- STEP 2: FECHA -->
+      <div class="form-step" id="step2" style="display:none;">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fecha</label>
+            <input type="date" id="fecha" min="">
+          </div>
+          <div class="form-group">
+            <label>Tu mascota es</label>
+            <select>
+              <option>🐕 Perro</option>
+              <option>🐱 Gato</option>
+              <option>🐇 Otro</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Hora disponible</label>
+          <div class="slots">
+            <div class="slot unavailable">9:00 am</div>
+            <div class="slot" data-time="10:00 am">10:00 am</div>
+            <div class="slot" data-time="11:00 am">11:00 am</div>
+            <div class="slot unavailable">12:00 pm</div>
+            <div class="slot" data-time="1:00 pm">1:00 pm</div>
+            <div class="slot" data-time="3:00 pm">3:00 pm</div>
+            <div class="slot" data-time="4:00 pm">4:00 pm</div>
+            <div class="slot unavailable">5:00 pm</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem;">
+          <button class="btn-outline" onclick="nextStep(1)" style="flex:1;">← Atrás</button>
+          <button class="btn-primary" onclick="nextStep(3)" style="flex:2;">Continuar →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: DATOS -->
+      <div class="form-step" id="step3" style="display:none;">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tu nombre</label>
+            <input type="text" placeholder="María González" id="nombre"/>
+          </div>
+          <div class="form-group">
+            <label>Nombre de tu mascota</label>
+            <input type="text" placeholder="Rocky" id="mascota"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="993 123 4567" id="telefono"/>
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" placeholder="tu@correo.com" id="email"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Notas adicionales (opcional)</label>
+          <textarea placeholder="¿Tiene alguna condición especial, alergia o indicación que debamos saber?"></textarea>
+        </div>
+        <div style="display:flex;gap:1rem;">
+          <button class="btn-outline" onclick="nextStep(2)" style="flex:1;">← Atrás</button>
+          <button class="btn-primary" onclick="confirmar()" style="flex:2;">Confirmar reserva 🎉</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="success">
+      <div class="big-icon">🎉</div>
+      <h2>¡Cita reservada con éxito!</h2>
+      <p>Te hemos enviado un correo de confirmación. Nos vemos pronto. ¡Tu peludo va a quedar precioso!</p>
+      <a href="index.html" class="btn-outline">Volver al inicio</a>
+    </div>
+  </div>
+
+  <!-- SUMMARY SIDE -->
+  <div class="summary-side">
+    <h3 class="sum-title">Resumen de tu cita</h3>
+
+    <div class="sum-item">
+      <span class="sum-label">Servicio</span>
+      <span class="sum-val" id="sum-svc">—</span>
+    </div>
+    <div class="sum-item">
+      <span class="sum-label">Tamaño</span>
+      <span class="sum-val" id="sum-size">—</span>
+    </div>
+    <div class="sum-item">
+      <span class="sum-label">Fecha</span>
+      <span class="sum-val" id="sum-fecha">—</span>
+    </div>
+    <div class="sum-item">
+      <span class="sum-label">Hora</span>
+      <span class="sum-val" id="sum-hora">—</span>
+    </div>
+    <div class="sum-item">
+      <span class="sum-label">Mascota</span>
+      <span class="sum-val" id="sum-pet">—</span>
+    </div>
+
+    <div class="sum-total">
+      <span>Total estimado</span>
+      <span class="amount" id="sum-price">$—</span>
+    </div>
+
+    <div class="tip-box">
+      <strong>💡 Recuerda:</strong> Lleva a tu mascota con las vacunas al corriente. Si necesitas cancelar, hazlo con al menos 4 horas de anticipación.
+    </div>
+
+    <div class="login-prompt">
+      ¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a> para ver tu historial de citas.
+    </div>
+  </div>
+</div>
+
+<script>
+  // Set min date to today
+  const dateInput = document.getElementById('fecha');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+  dateInput.addEventListener('change', () => {
+    document.getElementById('sum-fecha').textContent = dateInput.value || '—';
+  });
+
+  // Service selection
+  document.querySelectorAll('.svc-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.svc-opt').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      document.getElementById('sum-svc').textContent = opt.dataset.svc;
+      document.getElementById('sum-price').textContent = '$' + opt.dataset.price;
+    });
+  });
+
+  // Size selection
+  document.querySelectorAll('.size-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.size-opt').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      document.getElementById('sum-size').textContent = opt.dataset.size;
+    });
+  });
+
+  // Time slots
+  document.querySelectorAll('.slot:not(.unavailable)').forEach(slot => {
+    slot.addEventListener('click', () => {
+      document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+      slot.classList.add('selected');
+      document.getElementById('sum-hora').textContent = slot.dataset.time;
+    });
+  });
+
+  // Pet name live update
+  document.getElementById('mascota')?.addEventListener('input', e => {
+    document.getElementById('sum-pet').textContent = e.target.value || '—';
+  });
+
+  function nextStep(n) {
+    document.querySelectorAll('.form-step').forEach(s => s.style.display = 'none');
+    document.getElementById('step' + n).style.display = 'block';
+    document.querySelectorAll('.step-pill').forEach((p, i) => {
+      p.classList.remove('active', 'done');
+      if (i + 1 < n) p.classList.add('done');
+      if (i + 1 === n) p.classList.add('active');
+    });
+  }
+
+  function confirmar() {
+    document.getElementById('reservation-form').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+    document.querySelectorAll('.sum-item').forEach(s => s.style.opacity = '.5');
+  }
+</script>
+</body>
+</html>

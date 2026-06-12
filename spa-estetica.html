@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spa & Estética — Patitas Limpias</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:#fdf6ee; --sand:#f2e8d9; --blush:#f5ddd5; --mint:#d4ece5;
+      --sky:#d6eaf3; --lavender:#e5dff5; --brown:#7a5c44; --text:#4a3728;
+      --muted:#9a8070; --white:#ffffff; --radius:18px;
+      --shadow:0 4px 24px rgba(120,90,68,.10);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);}
+    nav{background:var(--white);padding:0 5%;height:70px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(120,90,68,.08);position:sticky;top:0;z-index:100;}
+    .logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--brown);display:flex;align-items:center;gap:.5rem;text-decoration:none;}
+    .nav-links{display:flex;gap:1.8rem;list-style:none;}
+    .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;transition:color .2s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--brown);}
+    .nav-cta{background:var(--blush);color:var(--brown);border:none;padding:.55rem 1.3rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;font-size:.9rem;transition:background .2s;text-decoration:none;}
+    .nav-cta:hover{background:#ecc8bc;}
+
+    /* HERO */
+    .hero{background:linear-gradient(135deg,#fde8e0,#f9d4ca,#fce4dd);padding:80px 5% 60px;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+    .hero-text .breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:1.2rem;}
+    .hero-text .breadcrumb a{color:var(--brown);text-decoration:none;}
+    .hero-text h1{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--brown);line-height:1.2;margin-bottom:1rem;}
+    .hero-text p{font-size:1.05rem;color:var(--muted);line-height:1.7;margin-bottom:2rem;}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+    .btn-primary{background:var(--brown);color:var(--white);padding:.8rem 1.8rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.95rem;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:opacity .2s;}
+    .btn-primary:hover{opacity:.85;}
+    .btn-outline{background:transparent;color:var(--brown);padding:.8rem 1.8rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.95rem;border:2px solid var(--brown);cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s,color .2s;}
+    .btn-outline:hover{background:var(--brown);color:var(--white);}
+    .hero-visual{background:var(--white);border-radius:24px;height:300px;display:flex;align-items:center;justify-content:center;font-size:7rem;box-shadow:var(--shadow);}
+
+    /* SERVICES LIST */
+    .services-list{padding:70px 5%;}
+    .section-label{font-size:.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem;}
+    .section-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--brown);margin-bottom:.7rem;}
+    .section-sub{color:var(--muted);line-height:1.7;max-width:500px;margin-bottom:3rem;}
+    .pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;}
+    .pkg-card{background:var(--white);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .3s;}
+    .pkg-card:hover{transform:translateY(-5px);}
+    .pkg-card.featured::before{content:'⭐ Popular';position:absolute;top:1rem;right:-2rem;background:var(--brown);color:var(--white);font-size:.75rem;font-weight:800;padding:.3rem 3rem;transform:rotate(35deg);letter-spacing:.05em;}
+    .pkg-icon{font-size:2.5rem;margin-bottom:1rem;}
+    .pkg-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--brown);margin-bottom:.5rem;}
+    .pkg-price{font-size:1.5rem;font-weight:800;color:var(--brown);margin-bottom:.8rem;}
+    .pkg-price span{font-size:.85rem;font-weight:600;color:var(--muted);}
+    .pkg-card p{font-size:.9rem;color:var(--muted);line-height:1.6;margin-bottom:1.2rem;}
+    .pkg-includes{list-style:none;display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.5rem;}
+    .pkg-includes li{font-size:.88rem;color:var(--text);display:flex;align-items:center;gap:.5rem;}
+    .pkg-includes li::before{content:'✓';color:#6abf9e;font-weight:800;}
+    .pkg-btn{width:100%;background:var(--blush);color:var(--brown);border:none;padding:.75rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;font-size:.9rem;transition:background .2s;text-decoration:none;display:block;text-align:center;}
+    .pkg-btn:hover{background:#ecc8bc;}
+
+    /* HOW IT WORKS */
+    .how{background:var(--sand);padding:60px 5%;}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:2.5rem;}
+    .step{text-align:center;}
+    .step-num{width:52px;height:52px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:var(--brown);margin:0 auto 1rem;}
+    .step h4{font-weight:800;font-size:1rem;color:var(--brown);margin-bottom:.4rem;}
+    .step p{font-size:.88rem;color:var(--muted);line-height:1.5;}
+
+    /* FAQ */
+    .faq-section{padding:60px 5%;}
+    .faq-list{max-width:720px;margin-top:2rem;display:flex;flex-direction:column;gap:1rem;}
+    .faq-item{background:var(--white);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;}
+    .faq-q{padding:1.2rem 1.5rem;font-weight:700;color:var(--brown);cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+    .faq-q::after{content:'＋';font-size:1.2rem;color:var(--muted);}
+    .faq-a{padding:0 1.5rem 1.2rem;font-size:.92rem;color:var(--muted);line-height:1.65;}
+
+    /* CTA */
+    .cta-banner{background:linear-gradient(135deg,var(--blush),var(--lavender));margin:60px 5%;border-radius:24px;padding:50px 5%;text-align:center;box-shadow:var(--shadow);}
+    .cta-banner h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--brown);margin-bottom:.8rem;}
+    .cta-banner p{color:var(--muted);margin-bottom:2rem;}
+
+    footer{background:var(--white);padding:40px 5% 30px;border-top:1px solid var(--sand);display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:flex-start;}
+    .footer-brand p{font-size:.85rem;color:var(--muted);margin-top:.5rem;max-width:220px;line-height:1.6;}
+    .footer-col h4{font-weight:800;font-size:.9rem;color:var(--brown);margin-bottom:.8rem;}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+    .footer-col ul a{text-decoration:none;color:var(--muted);font-size:.88rem;transition:color .2s;}
+    .footer-col ul a:hover{color:var(--brown);}
+    .footer-bottom{width:100%;text-align:center;font-size:.8rem;color:var(--muted);padding-top:1.5rem;border-top:1px solid var(--sand);}
+    @media(max-width:768px){.hero{grid-template-columns:1fr;}.hero-visual{display:none;}.hero-text h1{font-size:2rem;}.nav-links{display:none;}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo"><span>🐾</span> Patitas Limpias</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="accesorios.html">Accesorios</a></li>
+    <li><a href="alimentos.html">Alimentos</a></li>
+    <li><a href="adopcion.html">Adopción</a></li>
+  </ul>
+  <a href="reservas.html" class="nav-cta">Reservar cita</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="breadcrumb"><a href="index.html">Inicio</a> › <a href="servicios.html">Servicios</a> › Spa & Estética</p>
+    <h1>Spa & Estética para tu mascota ✨</h1>
+    <p>Baño, corte de pelo, uñas, aromaterapia y mucho más. Tu peludo merece un día de consentidos.</p>
+    <div class="hero-btns">
+      <a href="reservas.html" class="btn-primary">Reservar cita</a>
+      <a href="#paquetes" class="btn-outline">Ver paquetes</a>
+    </div>
+  </div>
+  <div class="hero-visual">✂️🛁</div>
+</section>
+
+<section class="services-list" id="paquetes">
+  <p class="section-label">Nuestros paquetes</p>
+  <h2 class="section-title">Elige el mimado perfecto</h2>
+  <p class="section-sub">Todos nuestros servicios incluyen trato cariñoso, productos hipoalergénicos y mucho amor.</p>
+
+  <div class="pkg-grid">
+    <div class="pkg-card">
+      <div class="pkg-icon">🛁</div>
+      <h3>Baño Básico</h3>
+      <div class="pkg-price">$180 <span>/ sesión</span></div>
+      <p>Perfecto para un mantenimiento regular sencillo y efectivo.</p>
+      <ul class="pkg-includes">
+        <li>Baño con shampoo especializado</li>
+        <li>Secado completo</li>
+        <li>Cepillado suave</li>
+        <li>Perfume para mascotas</li>
+      </ul>
+      <a href="reservas.html" class="pkg-btn">Reservar</a>
+    </div>
+
+    <div class="pkg-card featured">
+      <div class="pkg-icon">✂️</div>
+      <h3>Grooming Completo</h3>
+      <div class="pkg-price">$320 <span>/ sesión</span></div>
+      <p>El paquete más solicitado. Tu mascota saldrá irreconocible de lo hermosa.</p>
+      <ul class="pkg-includes">
+        <li>Baño con shampoo + acondicionador</li>
+        <li>Corte de pelo a elección</li>
+        <li>Corte y lima de uñas</li>
+        <li>Limpieza de oídos</li>
+        <li>Secado y peinado</li>
+        <li>Accesorio de regalo 🎀</li>
+      </ul>
+      <a href="reservas.html" class="pkg-btn">Reservar</a>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-icon">💆</div>
+      <h3>Spa Premium</h3>
+      <div class="pkg-price">$490 <span>/ sesión</span></div>
+      <p>Una experiencia de lujo para que tu mascota se sienta como una celebridad.</p>
+      <ul class="pkg-includes">
+        <li>Todo el Grooming Completo</li>
+        <li>Masaje relajante</li>
+        <li>Tratamiento de pelaje</li>
+        <li>Baño de aromaterapia</li>
+        <li>Hidratación de almohadillas</li>
+        <li>Fotografía de recuerdo 📸</li>
+      </ul>
+      <a href="reservas.html" class="pkg-btn">Reservar</a>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <p class="section-label">¿Cómo funciona?</p>
+  <h2 class="section-title" style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--brown)">Tu cita en 4 pasos</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Reserva en línea</h4>
+      <p>Elige servicio, fecha y hora desde nuestra plataforma.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Llegada</h4>
+      <p>Trae a tu mascota a la hora indicada. ¡Los esperamos con gusto!</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Consentimos</h4>
+      <p>Nuestro equipo se encarga de todo con amor y paciencia.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>¡Listo!</h4>
+      <p>Recoge a tu mascota renovada y más feliz que nunca.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <p class="section-label">Preguntas frecuentes</p>
+  <h2 class="section-title" style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--brown)">¿Tienes dudas?</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">¿Cuánto tiempo dura una sesión de grooming?</div>
+      <div class="faq-a">Depende del tamaño y pelaje de tu mascota. Generalmente entre 1.5 y 3 horas para un grooming completo.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">¿Qué productos usan en el baño?</div>
+      <div class="faq-a">Usamos shampoos y acondicionadores 100% hipoalergénicos, libres de parabenos y seguros para todo tipo de piel.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">¿Mi mascota necesita estar al corriente de vacunas?</div>
+      <div class="faq-a">Sí, por la seguridad de todos los peludos solicitamos que tu mascota tenga sus vacunas actualizadas (rabia y moquillo mínimo).</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">¿Atienden razas grandes?</div>
+      <div class="faq-a">¡Claro que sí! Atendemos desde chihuahuas hasta labradores y pastores alemanes. El precio puede variar según el tamaño.</div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <h2>¿Lista tu mascota para su transformación?</h2>
+  <p>Agenda hoy y recibe un 10% de descuento en tu primera visita.</p>
+  <a href="reservas.html" class="btn-primary">Reservar ahora 🐾</a>
+</div>
+
+<footer>
+  <div class="footer-brand">
+    <a href="index.html" class="logo"><span>🐾</span> Patitas Limpias</a>
+    <p>Cuidando a tus mascotas con amor y profesionalismo desde 2018.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Servicios</h4>
+    <ul>
+      <li><a href="spa-estetica.html">Spa & Estética</a></li>
+      <li><a href="accesorios.html">Accesorios</a></li>
+      <li><a href="alimentos.html">Alimentos</a></li>
+      <li><a href="adopcion.html">Adopción</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Mi cuenta</h4>
+    <ul>
+      <li><a href="login.html">Iniciar sesión</a></li>
+      <li><a href="reservas.html">Mis reservas</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contacto</h4>
+    <ul>
+      <li><a href="#">📍 Villahermosa, Tab.</a></li>
+      <li><a href="#">📞 993 123 4567</a></li>
+      <li><a href="#">✉️ hola@patitaslimpias.mx</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">© 2024 Patitas Limpias · Hecho con 🐾 amor</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Accesorios — Patitas Limpias</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--cream:#fdf6ee;--sand:#f2e8d9;--blush:#f5ddd5;--mint:#d4ece5;--sky:#d6eaf3;--lavender:#e5dff5;--brown:#7a5c44;--text:#4a3728;--muted:#9a8070;--white:#ffffff;--radius:18px;--shadow:0 4px 24px rgba(120,90,68,.10);}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);}
+    nav{background:var(--white);padding:0 5%;height:70px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(120,90,68,.08);position:sticky;top:0;z-index:100;}
+    .logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--brown);display:flex;align-items:center;gap:.5rem;text-decoration:none;}
+    .nav-links{display:flex;gap:1.8rem;list-style:none;}
+    .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;transition:color .2s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--brown);}
+    .nav-cta{background:var(--blush);color:var(--brown);border:none;padding:.55rem 1.3rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;font-size:.9rem;text-decoration:none;transition:background .2s;}
+    .nav-cta:hover{background:#ecc8bc;}
+
+    .page-hero{background:linear-gradient(135deg,var(--lavender),#ede8f8,var(--sky));padding:70px 5% 50px;text-align:center;}
+    .breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:1.2rem;}
+    .breadcrumb a{color:var(--brown);text-decoration:none;}
+    .page-hero h1{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--brown);margin-bottom:1rem;}
+    .page-hero p{font-size:1.05rem;color:var(--muted);max-width:520px;margin:0 auto;}
+
+    /* FILTER TABS */
+    .filter-bar{padding:2rem 5%;display:flex;gap:1rem;flex-wrap:wrap;}
+    .filter-btn{background:var(--white);color:var(--muted);border:2px solid var(--sand);padding:.5rem 1.2rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .2s;}
+    .filter-btn:hover,.filter-btn.active{background:var(--brown);color:var(--white);border-color:var(--brown);}
+
+    /* PRODUCTS */
+    .products-section{padding:0 5% 70px;}
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.8rem;}
+    .prod-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .3s;}
+    .prod-card:hover{transform:translateY(-5px);}
+    .prod-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:4rem;}
+    .prod-img.purple{background:linear-gradient(135deg,var(--lavender),#d5cff0);}
+    .prod-img.mint  {background:linear-gradient(135deg,var(--mint),#b8e0d4);}
+    .prod-img.blush {background:linear-gradient(135deg,var(--blush),#f9cfc4);}
+    .prod-img.sky   {background:linear-gradient(135deg,var(--sky),#b8d9ec);}
+    .prod-body{padding:1.2rem;}
+    .prod-tag{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.3rem;}
+    .prod-body h3{font-weight:800;font-size:1rem;color:var(--text);margin-bottom:.4rem;}
+    .prod-body p{font-size:.85rem;color:var(--muted);line-height:1.5;margin-bottom:.8rem;}
+    .prod-footer{display:flex;justify-content:space-between;align-items:center;}
+    .prod-price{font-size:1.2rem;font-weight:800;color:var(--brown);}
+    .add-btn{background:var(--blush);color:var(--brown);border:none;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+    .add-btn:hover{background:#ecc8bc;}
+    .badge{display:inline-block;background:var(--mint);color:#3d8a70;font-size:.7rem;font-weight:800;padding:.15rem .5rem;border-radius:50px;margin-left:.4rem;}
+
+    /* BANNER */
+    .promo-banner{background:linear-gradient(135deg,var(--lavender),var(--blush));margin:0 5% 60px;border-radius:24px;padding:40px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;box-shadow:var(--shadow);}
+    .promo-banner h3{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--brown);margin-bottom:.5rem;}
+    .promo-banner p{color:var(--muted);font-size:.95rem;}
+    .promo-visual{font-size:4rem;}
+    .btn-primary{background:var(--brown);color:var(--white);padding:.75rem 1.8rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.95rem;border:none;cursor:pointer;text-decoration:none;display:inline-block;margin-top:1rem;transition:opacity .2s;}
+    .btn-primary:hover{opacity:.85;}
+
+    footer{background:var(--white);padding:40px 5% 30px;border-top:1px solid var(--sand);display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:flex-start;}
+    .footer-brand p{font-size:.85rem;color:var(--muted);margin-top:.5rem;max-width:220px;line-height:1.6;}
+    .footer-col h4{font-weight:800;font-size:.9rem;color:var(--brown);margin-bottom:.8rem;}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+    .footer-col ul a{text-decoration:none;color:var(--muted);font-size:.88rem;transition:color .2s;}
+    .footer-col ul a:hover{color:var(--brown);}
+    .footer-bottom{width:100%;text-align:center;font-size:.8rem;color:var(--muted);padding-top:1.5rem;border-top:1px solid var(--sand);}
+    @media(max-width:650px){.page-hero h1{font-size:2rem;}.nav-links{display:none;}.promo-banner{grid-template-columns:1fr;}.promo-visual{display:none;}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo"><span>🐾</span> Patitas Limpias</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="accesorios.html" class="active">Accesorios</a></li>
+    <li><a href="alimentos.html">Alimentos</a></li>
+    <li><a href="adopcion.html">Adopción</a></li>
+  </ul>
+  <a href="reservas.html" class="nav-cta">Reservar cita</a>
+</nav>
+
+<section class="page-hero">
+  <p class="breadcrumb"><a href="index.html">Inicio</a> › <a href="servicios.html">Servicios</a> › Accesorios</p>
+  <h1>Accesorios para peludos 🎀</h1>
+  <p>Todo lo que necesitas para consentir, vestir y entretener a tu mascota con estilo.</p>
+</section>
+
+<div class="filter-bar">
+  <button class="filter-btn active">Todos</button>
+  <button class="filter-btn">Collares & Correas</button>
+  <button class="filter-btn">Ropa</button>
+  <button class="filter-btn">Juguetes</button>
+  <button class="filter-btn">Camas & Casas</button>
+  <button class="filter-btn">Higiene</button>
+</div>
+
+<section class="products-section">
+  <div class="products-grid">
+
+    <div class="prod-card">
+      <div class="prod-img purple">🎀</div>
+      <div class="prod-body">
+        <p class="prod-tag">Collares</p>
+        <h3>Collar con moño pastel</h3>
+        <p>Ajustable, suave y adorable. Disponible en 4 colores.</p>
+        <div class="prod-footer">
+          <span class="prod-price">$85</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img blush">🐾</div>
+      <div class="prod-body">
+        <p class="prod-tag">Collares</p>
+        <h3>Collar bordado Patitas<span class="badge">Nuevo</span></h3>
+        <p>Nylon resistente con broche de seguridad y argolla de acero.</p>
+        <div class="prod-footer">
+          <span class="prod-price">$120</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img mint">🧸</div>
+      <div class="prod-body">
+        <p class="prod-tag">Juguetes</p>
+        <h3>Peluche crinkle conejo</h3>
+        <p>Con sonido crinkle en las orejas. Lavable a máquina.</p>
+        <div class="prod-footer">
+          <span class="prod-price">$95</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img sky">🏠</div>
+      <div class="prod-body">
+        <p class="prod-tag">Camas</p>
+        <h3>Camita nube suave</h3>
+        <p>Memory foam, funda desmontable lavable. 3 tallas disponibles.</p>
+        <div class="prod-footer">
+          <span class="prod-price">$450</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img blush">👕</div>
+      <div class="prod-body">
+        <p class="prod-tag">Ropa</p>
+        <h3>Suéter knit listado</h3>
+        <p>Tejido elástico, cómodo y súper tierno. Tallas XS a L.</p>
+        <div class="prod-footer">
+          <span class="prod-price">$195</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img purple">🔦</div>
+      <div class="prod-body">
+        <p class="prod-tag">Collares</p>
+        <h3>Collar LED de seguridad</h3>
+        <p>Recargable por USB. 3 modos de luz. Impermeable.</p>
+        <div class="prod-footer">
+          <span class="prod-price">$210</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img mint">🪀</div>
+      <div class="prod-body">
+        <p class="prod-tag">Juguetes</p>
+        <h3>Dispensador inteligente</h3>
+        <p>Entretenimiento y snacks a la vez. Estimula la mente de tu perro.</p>
+        <div class="prod-footer">
+          <span class="prod-price">$280</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img sky">🧴</div>
+      <div class="prod-body">
+        <p class="prod-tag">Higiene</p>
+        <h3>Kit de cepillo + shampoo<span class="badge">Promo</span></h3>
+        <p>Shampoo hipoalergénico 500ml + cepillo antienredos.</p>
+        <div class="prod-footer">
+          <span class="prod-price">$160</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="promo-banner">
+  <div>
+    <h3>¡2x1 en juguetes este mes! 🎉</h3>
+    <p>Lleva dos juguetes y paga solo uno. Oferta válida hasta agotar existencias.</p>
+    <a href="#" class="btn-primary">Ver oferta</a>
+  </div>
+  <div class="promo-visual">🎁</div>
+</div>
+
+<footer>
+  <div class="footer-brand">
+    <a href="index.html" class="logo"><span>🐾</span> Patitas Limpias</a>
+    <p>Cuidando a tus mascotas con amor y profesionalismo desde 2018.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Servicios</h4>
+    <ul>
+      <li><a href="spa-estetica.html">Spa & Estética</a></li>
+      <li><a href="accesorios.html">Accesorios</a></li>
+      <li><a href="alimentos.html">Alimentos</a></li>
+      <li><a href="adopcion.html">Adopción</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Mi cuenta</h4>
+    <ul>
+      <li><a href="login.html">Iniciar sesión</a></li>
+      <li><a href="reservas.html">Mis reservas</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contacto</h4>
+    <ul>
+      <li><a href="#">📍 Villahermosa, Tab.</a></li>
+      <li><a href="#">📞 993 123 4567</a></li>
+      <li><a href="#">✉️ hola@patitaslimpias.mx</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">© 2024 Patitas Limpias · Hecho con 🐾 amor</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

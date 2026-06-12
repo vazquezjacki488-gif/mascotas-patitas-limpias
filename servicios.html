@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Servicios — Patitas Limpias</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:   #fdf6ee;
+      --sand:    #f2e8d9;
+      --blush:   #f5ddd5;
+      --mint:    #d4ece5;
+      --sky:     #d6eaf3;
+      --lavender:#e5dff5;
+      --brown:   #7a5c44;
+      --text:    #4a3728;
+      --muted:   #9a8070;
+      --white:   #ffffff;
+      --radius:  18px;
+      --shadow:  0 4px 24px rgba(120,90,68,.10);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Nunito',sans-serif; background:var(--cream); color:var(--text); }
+
+    /* NAV */
+    nav {
+      background:var(--white);
+      padding:0 5%;
+      height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 2px 12px rgba(120,90,68,.08);
+      position:sticky; top:0; z-index:100;
+    }
+    .logo { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--brown); display:flex; align-items:center; gap:.5rem; text-decoration:none; }
+    .logo span { font-size:1.6rem; }
+    .nav-links { display:flex; gap:1.8rem; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--muted); font-weight:600; font-size:.95rem; transition:color .2s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--brown); }
+    .nav-cta { background:var(--blush); color:var(--brown); border:none; padding:.55rem 1.3rem; border-radius:50px; font-family:'Nunito',sans-serif; font-weight:700; cursor:pointer; font-size:.9rem; transition:background .2s; text-decoration:none; }
+    .nav-cta:hover { background:#ecc8bc; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--sand) 0%, var(--blush) 50%, var(--mint) 100%);
+      padding:80px 5% 60px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::before {
+      content:'🐾';
+      position:absolute; font-size:12rem; opacity:.06;
+      top:-20px; right:5%; pointer-events:none;
+    }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:3rem; color:var(--brown); margin-bottom:1rem; }
+    .hero p { font-size:1.15rem; color:var(--muted); max-width:540px; margin:0 auto 2rem; line-height:1.7; }
+    .breadcrumb { font-size:.85rem; color:var(--muted); margin-bottom:1.5rem; }
+    .breadcrumb a { color:var(--brown); text-decoration:none; }
+
+    /* SERVICES GRID */
+    .services-section { padding:70px 5%; }
+    .section-label { font-size:.8rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin-bottom:.6rem; }
+    .section-title { font-family:'Playfair Display',serif; font-size:2rem; color:var(--brown); margin-bottom:.7rem; }
+    .section-sub { color:var(--muted); line-height:1.7; max-width:500px; margin-bottom:3rem; }
+
+    .services-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+      gap:2rem;
+    }
+    .service-card {
+      background:var(--white);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:transform .3s, box-shadow .3s;
+      text-decoration:none;
+      display:block;
+    }
+    .service-card:hover { transform:translateY(-6px); box-shadow:0 12px 36px rgba(120,90,68,.16); }
+    .card-banner {
+      height:160px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:4rem;
+      position:relative;
+    }
+    .card-banner.spa     { background:linear-gradient(135deg,var(--blush),#f9cfc4); }
+    .card-banner.acc     { background:linear-gradient(135deg,var(--lavender),#d5cff0); }
+    .card-banner.food    { background:linear-gradient(135deg,var(--mint),#b8e0d4); }
+    .card-banner.adopt   { background:linear-gradient(135deg,var(--sky),#b8d9ec); }
+    .card-body { padding:1.6rem; }
+    .card-body h3 { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--brown); margin-bottom:.5rem; }
+    .card-body p  { font-size:.95rem; color:var(--muted); line-height:1.65; margin-bottom:1.2rem; }
+    .card-link {
+      display:inline-flex; align-items:center; gap:.4rem;
+      font-weight:700; font-size:.9rem; color:var(--brown);
+      text-decoration:none;
+    }
+    .card-link::after { content:'→'; transition:transform .2s; }
+    .service-card:hover .card-link::after { transform:translateX(4px); }
+
+    /* FEATURES STRIP */
+    .features {
+      background:var(--sand);
+      padding:50px 5%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:2rem;
+      text-align:center;
+    }
+    .feat-item { display:flex; flex-direction:column; align-items:center; gap:.7rem; }
+    .feat-icon { font-size:2.2rem; }
+    .feat-title { font-weight:800; font-size:1rem; color:var(--brown); }
+    .feat-desc  { font-size:.88rem; color:var(--muted); line-height:1.5; }
+
+    /* CTA BANNER */
+    .cta-banner {
+      background:linear-gradient(135deg,var(--blush),var(--lavender));
+      margin:60px 5%;
+      border-radius:24px;
+      padding:50px 5%;
+      text-align:center;
+      box-shadow:var(--shadow);
+    }
+    .cta-banner h2 { font-family:'Playfair Display',serif; font-size:2rem; color:var(--brown); margin-bottom:.8rem; }
+    .cta-banner p  { color:var(--muted); margin-bottom:2rem; font-size:1rem; }
+    .btn-primary {
+      background:var(--brown); color:var(--white);
+      padding:.8rem 2rem; border-radius:50px;
+      font-family:'Nunito',sans-serif; font-weight:700;
+      font-size:1rem; border:none; cursor:pointer;
+      text-decoration:none; display:inline-block;
+      transition:opacity .2s;
+    }
+    .btn-primary:hover { opacity:.85; }
+
+    /* FOOTER */
+    footer {
+      background:var(--white);
+      padding:40px 5% 30px;
+      border-top:1px solid var(--sand);
+      display:flex;
+      flex-wrap:wrap;
+      gap:2rem;
+      justify-content:space-between;
+      align-items:flex-start;
+    }
+    .footer-brand .logo { font-size:1.3rem; }
+    .footer-brand p { font-size:.85rem; color:var(--muted); margin-top:.5rem; max-width:220px; line-height:1.6; }
+    .footer-col h4 { font-weight:800; font-size:.9rem; color:var(--brown); margin-bottom:.8rem; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:.4rem; }
+    .footer-col ul a { text-decoration:none; color:var(--muted); font-size:.88rem; transition:color .2s; }
+    .footer-col ul a:hover { color:var(--brown); }
+    .footer-bottom { width:100%; text-align:center; font-size:.8rem; color:var(--muted); padding-top:1.5rem; border-top:1px solid var(--sand); }
+
+    @media(max-width:650px){
+      .hero h1 { font-size:2rem; }
+      .nav-links { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo"><span>🐾</span> Patitas Limpias</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="servicios.html" class="active">Servicios</a></li>
+    <li><a href="accesorios.html">Accesorios</a></li>
+    <li><a href="alimentos.html">Alimentos</a></li>
+    <li><a href="adopcion.html">Adopción</a></li>
+  </ul>
+  <a href="reservas.html" class="nav-cta">Reservar cita</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="breadcrumb"><a href="index.html">Inicio</a> › Servicios</p>
+  <h1>Todo lo que tu mascota merece 🐶🐱</h1>
+  <p>Encuentra todos nuestros servicios especializados para el bienestar, estilo y felicidad de tu mejor amigo.</p>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <p class="section-label">Lo que ofrecemos</p>
+  <h2 class="section-title">Nuestros Servicios</h2>
+  <p class="section-sub">Cada servicio está pensado con amor y profesionalismo para consentir a tu mascota como se merece.</p>
+
+  <div class="services-grid">
+
+    <a href="spa-estetica.html" class="service-card">
+      <div class="card-banner spa">✂️</div>
+      <div class="card-body">
+        <h3>Spa & Estética</h3>
+        <p>Baño, corte, secado y mucho más. Nuestros estilistas convierten a tu mascota en la más guapa del vecindario.</p>
+        <span class="card-link">Ver servicio</span>
+      </div>
+    </a>
+
+    <a href="accesorios.html" class="service-card">
+      <div class="card-banner acc">🎀</div>
+      <div class="card-body">
+        <h3>Accesorios</h3>
+        <p>Collares, ropa, juguetes y todo lo que necesitas para que tu mascota luzca increíble y esté entretenida.</p>
+        <span class="card-link">Ver productos</span>
+      </div>
+    </a>
+
+    <a href="alimentos.html" class="service-card">
+      <div class="card-banner food">🍖</div>
+      <div class="card-body">
+        <h3>Alimentos & Snacks</h3>
+        <p>Croquetas, alimento húmedo, snacks naturales y suplementos para una dieta balanceada y deliciosa.</p>
+        <span class="card-link">Ver productos</span>
+      </div>
+    </a>
+
+    <a href="adopcion.html" class="service-card">
+      <div class="card-banner adopt">🏡</div>
+      <div class="card-body">
+        <h3>Adopción</h3>
+        <p>Abre tu corazón y tu hogar. Tenemos perros y gatos rescatados esperando una familia que los ame.</p>
+        <span class="card-link">Ver mascotas</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="feat-item">
+    <span class="feat-icon">💆</span>
+    <span class="feat-title">Ambiente tranquilo</span>
+    <p class="feat-desc">Espacios diseñados para que tu mascota se sienta cómoda y sin estrés.</p>
+  </div>
+  <div class="feat-item">
+    <span class="feat-icon">👩‍⚕️</span>
+    <span class="feat-title">Personal capacitado</span>
+    <p class="feat-desc">Equipo profesional con amor y experiencia en el cuidado animal.</p>
+  </div>
+  <div class="feat-item">
+    <span class="feat-icon">🧴</span>
+    <span class="feat-title">Productos seguros</span>
+    <p class="feat-desc">Solo usamos productos hipoalergénicos y aprobados para mascotas.</p>
+  </div>
+  <div class="feat-item">
+    <span class="feat-icon">📅</span>
+    <span class="feat-title">Citas fáciles</span>
+    <p class="feat-desc">Reserva en minutos desde nuestra plataforma, sin complicaciones.</p>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>¿Listo para consentir a tu peludo?</h2>
+  <p>Agenda tu cita hoy y déjanos encargarnos del resto con mucho cariño.</p>
+  <a href="reservas.html" class="btn-primary">Reservar ahora 🐾</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="index.html" class="logo"><span>🐾</span> Patitas Limpias</a>
+    <p>Cuidando a tus mascotas con amor y profesionalismo desde 2018.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Servicios</h4>
+    <ul>
+      <li><a href="spa-estetica.html">Spa & Estética</a></li>
+      <li><a href="accesorios.html">Accesorios</a></li>
+      <li><a href="alimentos.html">Alimentos</a></li>
+      <li><a href="adopcion.html">Adopción</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Mi cuenta</h4>
+    <ul>
+      <li><a href="login.html">Iniciar sesión</a></li>
+      <li><a href="reservas.html">Mis reservas</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contacto</h4>
+    <ul>
+      <li><a href="#">📍 Villahermosa, Tab.</a></li>
+      <li><a href="#">📞 993 123 4567</a></li>
+      <li><a href="#">✉️ hola@patitaslimpias.mx</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">© 2024 Patitas Limpias · Hecho con 🐾 amor</div>
+</footer>
+
+</body>
+</html>

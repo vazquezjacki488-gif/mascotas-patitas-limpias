@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iniciar sesión — Patitas Limpias</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--cream:#fdf6ee;--sand:#f2e8d9;--blush:#f5ddd5;--mint:#d4ece5;--sky:#d6eaf3;--lavender:#e5dff5;--brown:#7a5c44;--text:#4a3728;--muted:#9a8070;--white:#ffffff;--radius:18px;--shadow:0 4px 24px rgba(120,90,68,.12);}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;}
+    nav{background:var(--white);padding:0 5%;height:70px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(120,90,68,.08);}
+    .logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--brown);display:flex;align-items:center;gap:.5rem;text-decoration:none;}
+    .nav-links{display:flex;gap:1.8rem;list-style:none;}
+    .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;transition:color .2s;}
+    .nav-links a:hover{color:var(--brown);}
+
+    /* LAYOUT */
+    .auth-layout{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 70px);}
+
+    /* LEFT PANEL */
+    .auth-visual{
+      background:linear-gradient(160deg,var(--blush) 0%,var(--lavender) 50%,var(--mint) 100%);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:60px 10%;text-align:center;position:relative;overflow:hidden;
+    }
+    .auth-visual::before{content:'🐾';position:absolute;font-size:18rem;opacity:.05;bottom:-40px;right:-40px;pointer-events:none;}
+    .visual-icon{font-size:5rem;margin-bottom:1.5rem;}
+    .auth-visual h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--brown);margin-bottom:1rem;line-height:1.2;}
+    .auth-visual p{color:var(--muted);line-height:1.7;font-size:.95rem;max-width:320px;}
+    .features-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:.8rem;text-align:left;}
+    .feat-row{display:flex;align-items:center;gap:.8rem;font-size:.9rem;color:var(--text);}
+    .feat-row .dot{width:8px;height:8px;border-radius:50%;background:var(--brown);flex-shrink:0;}
+
+    /* RIGHT PANEL */
+    .auth-panel{display:flex;align-items:center;justify-content:center;padding:60px 8%;}
+    .auth-box{width:100%;max-width:420px;}
+    .auth-box h1{font-family:'Playfair Display',serif;font-size:2rem;color:var(--brown);margin-bottom:.4rem;}
+    .auth-box .subtitle{color:var(--muted);font-size:.95rem;margin-bottom:2rem;}
+
+    /* TABS */
+    .auth-tabs{display:flex;background:var(--sand);border-radius:50px;padding:4px;margin-bottom:2rem;}
+    .auth-tab{flex:1;text-align:center;padding:.6rem;border-radius:50px;font-weight:700;font-size:.9rem;color:var(--muted);cursor:pointer;transition:all .2s;}
+    .auth-tab.active{background:var(--white);color:var(--brown);box-shadow:0 2px 10px rgba(120,90,68,.12);}
+
+    /* FORM */
+    .form-group{margin-bottom:1.3rem;}
+    label{display:block;font-weight:700;font-size:.88rem;color:var(--brown);margin-bottom:.4rem;}
+    .input-wrap{position:relative;}
+    .input-wrap .prefix{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:1rem;pointer-events:none;}
+    input{width:100%;padding:.8rem 1rem .8rem 2.8rem;border:2px solid var(--sand);border-radius:12px;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--text);background:var(--white);outline:none;transition:border .2s;}
+    input:focus{border-color:var(--brown);}
+    input.no-prefix{padding-left:1rem;}
+    .forgot{text-align:right;margin-top:.3rem;}
+    .forgot a{font-size:.82rem;color:var(--muted);text-decoration:none;transition:color .2s;}
+    .forgot a:hover{color:var(--brown);}
+
+    /* SOCIAL */
+    .divider{display:flex;align-items:center;gap:1rem;margin:1.5rem 0;color:var(--muted);font-size:.85rem;}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--sand);}
+    .social-btns{display:flex;gap:.8rem;margin-bottom:1.5rem;}
+    .social-btn{flex:1;background:var(--white);border:2px solid var(--sand);border-radius:12px;padding:.75rem;font-family:'Nunito',sans-serif;font-weight:700;font-size:.88rem;color:var(--text);cursor:pointer;transition:border .2s;display:flex;align-items:center;justify-content:center;gap:.5rem;}
+    .social-btn:hover{border-color:var(--brown);}
+
+    /* SUBMIT */
+    .btn-primary{width:100%;background:var(--brown);color:var(--white);padding:.9rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:opacity .2s;margin-top:.5rem;}
+    .btn-primary:hover{opacity:.85;}
+    .switch-text{text-align:center;margin-top:1.2rem;font-size:.88rem;color:var(--muted);}
+    .switch-text a{color:var(--brown);font-weight:700;text-decoration:none;cursor:pointer;}
+
+    /* REGISTER PANEL */
+    #register-panel{display:none;}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--brown);color:var(--white);padding:1rem 2rem;border-radius:50px;font-weight:700;font-size:.9rem;transition:transform .4s;z-index:999;opacity:0;}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+    @media(max-width:768px){.auth-layout{grid-template-columns:1fr;}.auth-visual{display:none;}.nav-links{display:none;}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo"><span>🐾</span> Patitas Limpias</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="reservas.html">Reservar cita</a></li>
+  </ul>
+</nav>
+
+<div class="auth-layout">
+
+  <!-- LEFT VISUAL -->
+  <div class="auth-visual">
+    <div class="visual-icon">🐾</div>
+    <h2>Tu cuenta Patitas Limpias</h2>
+    <p>Gestiona tus citas, historial de servicios y mucho más desde un solo lugar.</p>
+    <div class="features-list">
+      <div class="feat-row"><div class="dot"></div><span>Reserva y cancela citas fácilmente</span></div>
+      <div class="feat-row"><div class="dot"></div><span>Historial completo de tus mascotas</span></div>
+      <div class="feat-row"><div class="dot"></div><span>Recordatorios y notificaciones</span></div>
+      <div class="feat-row"><div class="dot"></div><span>Descuentos exclusivos para miembros</span></div>
+    </div>
+  </div>
+
+  <!-- RIGHT AUTH -->
+  <div class="auth-panel">
+    <div class="auth-box">
+
+      <!-- LOGIN -->
+      <div id="login-panel">
+        <h1>Bienvenido de vuelta 🐶</h1>
+        <p class="subtitle">Inicia sesión para acceder a tu cuenta.</p>
+
+        <div class="auth-tabs">
+          <div class="auth-tab active" onclick="switchTab('login')">Iniciar sesión</div>
+          <div class="auth-tab" onclick="switchTab('register')">Crear cuenta</div>
+        </div>
+
+        <div class="social-btns">
+          <button class="social-btn">🇬 Google</button>
+          <button class="social-btn">🍎 Apple</button>
+        </div>
+
+        <div class="divider">o con tu correo</div>
+
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <div class="input-wrap">
+            <span class="prefix">✉️</span>
+            <input type="email" placeholder="tu@correo.com" id="login-email"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Contraseña</label>
+          <div class="input-wrap">
+            <span class="prefix">🔒</span>
+            <input type="password" placeholder="••••••••" id="login-pass"/>
+          </div>
+          <div class="forgot"><a href="#">¿Olvidaste tu contraseña?</a></div>
+        </div>
+
+        <button class="btn-primary" onclick="doLogin()">Iniciar sesión</button>
+        <p class="switch-text">¿No tienes cuenta? <a onclick="switchTab('register')">Regístrate gratis</a></p>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="register-panel">
+        <h1>Crea tu cuenta 🐱</h1>
+        <p class="subtitle">Únete a la familia Patitas Limpias.</p>
+
+        <div class="auth-tabs">
+          <div class="auth-tab" onclick="switchTab('login')">Iniciar sesión</div>
+          <div class="auth-tab active" onclick="switchTab('register')">Crear cuenta</div>
+        </div>
+
+        <div class="social-btns">
+          <button class="social-btn">🇬 Google</button>
+          <button class="social-btn">🍎 Apple</button>
+        </div>
+
+        <div class="divider">o con tu correo</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="form-group">
+            <label>Nombre</label>
+            <div class="input-wrap">
+              <span class="prefix">👤</span>
+              <input type="text" placeholder="María"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Apellido</label>
+            <input type="text" placeholder="González" class="no-prefix" style="padding-left:1rem;"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <div class="input-wrap">
+            <span class="prefix">✉️</span>
+            <input type="email" placeholder="tu@correo.com"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Teléfono</label>
+          <div class="input-wrap">
+            <span class="prefix">📱</span>
+            <input type="tel" placeholder="993 123 4567"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Contraseña</label>
+          <div class="input-wrap">
+            <span class="prefix">🔒</span>
+            <input type="password" placeholder="Mínimo 8 caracteres"/>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="doRegister()">Crear mi cuenta gratis</button>
+        <p class="switch-text">¿Ya tienes cuenta? <a onclick="switchTab('login')">Iniciar sesión</a></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function switchTab(tab) {
+    document.getElementById('login-panel').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('register-panel').style.display = tab === 'register' ? 'block' : 'none';
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function doLogin() {
+    const email = document.getElementById('login-email').value;
+    const pass  = document.getElementById('login-pass').value;
+    if (!email || !pass) { showToast('Por favor completa todos los campos'); return; }
+    showToast('¡Bienvenido de vuelta! 🐾');
+    setTimeout(() => window.location.href = 'index.html', 1500);
+  }
+
+  function doRegister() {
+    showToast('¡Cuenta creada! Bienvenido a Patitas Limpias 🎉');
+    setTimeout(() => window.location.href = 'index.html', 1500);
+  }
+</script>
+</body>
+</html>
